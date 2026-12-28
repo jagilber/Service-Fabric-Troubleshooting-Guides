@@ -107,9 +107,9 @@ Test in a non-production deployment with matching orchestration, image policy, a
 Run in Windows PowerShell on the affected node. This [scan](https://learn.microsoft.com/en-us/windows/win32/api/wuapi/nf-wuapi-iupdatesearcher-search) uses the configured update source. It does not download, install, or restart.
 
 ```powershell
-(New-Object -ComObject Microsoft.Update.Session).CreateUpdateSearcher().Search("IsInstalled=0 and IsHidden=0 and Type='Software'")
+(New-Object -ComObject Microsoft.Update.Session).CreateUpdateSearcher().Search("IsInstalled=0 and IsHidden=0 and Type='Software'").Updates | Format-List Title, IsDownloaded
 ```
 
-`ResultCode` `2` means success. Under `Updates`, check `Title`, `KBArticleIDs`, and `Categories` for .NET Framework security updates. Check `BundledUpdates` for child updates. No match does not prove patch compliance.
+To inspect the full search result, omit `.Updates | Format-List Title, IsDownloaded`. `ResultCode` `2` means success. Under `Updates`, check `Title`, `KBArticleIDs`, and `Categories` for .NET Framework security updates. Check `BundledUpdates` for child updates. No match does not prove patch compliance.
 
 After reimage, the Windows Server 2016 lab node still received an offer for [KB5137295](https://support.microsoft.com/help/5137295) with automatic guest updates off.
